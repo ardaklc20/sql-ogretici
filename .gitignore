@@ -1,0 +1,6 @@
+# Projeye özel PostgreSQL kümesi — server.py ilk açılışta yeniden kurar
+.pgdata/
+
+__pycache__/
+*.pyc
+.DS_Store

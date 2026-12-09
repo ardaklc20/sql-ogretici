@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Öğretici</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn only-mobile" id="menuBtn" aria-label="Soru listesi">☰</button>
+  <div class="brand"><span class="logo">SQL</span> Öğretici</div>
+  <button class="chip-btn katalog-top" id="katalogTopBtn" title="Soru kalıbı → SQL kataloğu">📖 Katalog</button>
+  <div class="stats">
+    <div class="stat" title="Toplam puan"><span class="stat-label">Puan</span><span id="xp" class="stat-val">0</span></div>
+    <div class="stat" title="Art arda doğru"><span class="stat-label">Seri</span><span id="streak" class="stat-val">0</span></div>
+    <div class="stat level" title="Seviye">
+      <span class="stat-label">Seviye <b id="level">1</b></span>
+      <div class="bar"><div id="levelBar"></div></div>
+    </div>
+    <div class="stat" title="Çözülen soru"><span class="stat-label">Çözülen</span><span id="solved" class="stat-val">0</span></div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-head">
+      <div class="schema-tabs" id="schemaTabs"></div>
+      <input id="search" type="search" placeholder="Soru ara (ör. HAVING, Research)…" autocomplete="off">
+    </div>
+    <nav id="qlist" class="qlist"></nav>
+  </aside>
+
+  <main class="main" id="main">
+    <section id="tablesPanel" class="panel tables-panel">
+      <div class="panel-head">
+        <h2 id="figTitle">PDF'teki şema</h2>
+        <div class="panel-actions" id="figTabs"></div>
+      </div>
+      <figure id="figure" class="figure-box">
+        <img id="figImg" alt="" title="Tam boy görmek için tıkla">
+        <figcaption>Tam boy için fotoğrafa tıkla</figcaption>
+      </figure>
+      <div class="cards-head">
+        <button class="chip-btn" id="cardsBtn"></button>
+        <button class="chip-btn" id="allTablesBtn">Tüm şemayı göster</button>
+      </div>
+      <div id="tables" class="tables"></div>
+    </section>
+
+    <section class="panel question-panel">
+      <div class="q-meta" id="qMeta"></div>
+      <h1 class="q-title" id="qTitle">Yükleniyor…</h1>
+      <p class="q-text" id="qEn"></p>
+      <div class="tr-box" id="trBox" hidden>
+        <span class="flag">TR</span>
+        <p id="qTr"></p>
+      </div>
+      <div class="q-foot">
+        <button class="ghost-btn" id="trBtn">🇹🇷 Türkçesini gör</button>
+        <span class="expected" id="expected"></span>
+      </div>
+    </section>
+
+    <section class="panel editor-panel">
+      <div class="editor" id="editor"></div>
+      <div class="kbd-help">
+        <span><kbd>Tab</kbd> tamamla</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> öneri seç</span>
+        <span><kbd>Ctrl</kbd>+<kbd>Space</kbd> öneri aç</span>
+        <span><kbd>⌘/Ctrl</kbd>+<kbd>Enter</kbd> çalıştır</span>
+        <span><kbd>⌘/Ctrl</kbd>+<kbd>⇧</kbd>+<kbd>Enter</kbd> kontrol</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="runBtn">▶ Çalıştır</button>
+        <button class="btn primary" id="checkBtn">✓ Kontrol et</button>
+        <button class="btn" id="hintBtn">💡 İpucu ver</button>
+        <button class="btn" id="katalogBtn" title="Sorudaki ifadeler hangi SQL'e karşılık gelir?">📖 Katalogu gör</button>
+        <button class="btn subtle" id="solutionBtn">Çözümü göster</button>
+        <span class="spacer"></span>
+        <button class="btn subtle" id="prevBtn" title="Önceki soru">←</button>
+        <button class="btn subtle" id="nextBtn" title="Sonraki soru">Sonraki →</button>
+      </div>
+      <div id="feedback" class="feedback" hidden></div>
+      <div id="hints" class="hints"></div>
+      <div id="solution" class="solution" hidden></div>
+      <div id="result" class="result"></div>
+    </section>
+  </main>
+</div>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-card">
+    <div class="modal-head"><h3 id="modalTitle"></h3><button class="icon-btn" id="modalClose" aria-label="Kapat">✕</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div id="confetti"></div>
+
+<script src="editor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

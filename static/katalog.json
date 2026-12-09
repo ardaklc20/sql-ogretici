@@ -1,0 +1,592 @@
+{
+ "okuma_sirasi": [
+  "Ne isteniyor? → SELECT'e yazılacak kolonlar",
+  "Bilgiler hangi tablolarda? → FROM / JOIN (bağlantı yolunu katalogdan bul)",
+  "Hangi satırlar? → WHERE",
+  "'each / per' var mı? → GROUP BY",
+  "Grubun toplamı hakkında koşul var mı? → HAVING",
+  "Sıralama ya da 'en ...' var mı? → ORDER BY / LIMIT"
+ ],
+ "kaliplar": [
+  {
+   "grup": "1 · Ne isteniyor? (SELECT)",
+   "baslik": "List / Find / Show = SELECT",
+   "gorursen": [
+    "List",
+    "Find",
+    "Show",
+    "Retrieve",
+    "Display",
+    "Give",
+    "Get"
+   ],
+   "yaz": "SELECT kolonlar FROM tablo",
+   "ornek": "SELECT Fname, Lname FROM EMPLOYEE WHERE Dno = 5;",
+   "aciklama": "Bu fiiller yalnızca 'şu kolonları göster' demek. Soruda hangi bilgiler isteniyorsa onlar SELECT'e yazılır.",
+   "tuzak": "'List' görünce GRUPLAMA. Gruplamayı 'each / per' tetikler (aşağıda).",
+   "tetik": null,
+   "ornek_sonuc": 6
+  },
+  {
+   "grup": "1 · Ne isteniyor? (SELECT)",
+   "baslik": "Tüm bilgiler = SELECT *",
+   "gorursen": [
+    "all details",
+    "all information",
+    "all attributes",
+    "all columns"
+   ],
+   "yaz": "SELECT * FROM tablo",
+   "ornek": "SELECT * FROM EMPLOYEE WHERE Lname LIKE 'W%';",
+   "aciklama": "Kolon listesi yerine * yaz.",
+   "tuzak": "",
+   "tetik": "all (the )?(details|information|attributes|columns|data)",
+   "ornek_sonuc": 2
+  },
+  {
+   "grup": "1 · Ne isteniyor? (SELECT)",
+   "baslik": "Tekrarsız = DISTINCT",
+   "gorursen": [
+    "distinct",
+    "different",
+    "unique",
+    "without duplicates",
+    "number of distinct"
+   ],
+   "yaz": "SELECT DISTINCT kolon ...   |   COUNT(DISTINCT kolon)",
+   "ornek": "SELECT DISTINCT Plocation FROM PROJECT;",
+   "aciklama": "Aynı değer birden çok kez çıkabiliyorsa (JOIN sonrası çok sık) tek görünmesi için.",
+   "tuzak": "JOIN'den sonra aynı kişi birden fazla satırda gelebilir; soru 'kişileri listele' diyorsa DISTINCT gerekebilir.",
+   "tetik": "\\b(distinct|different|unique|duplicate)",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "1 · Ne isteniyor? (SELECT)",
+   "baslik": "Kategori / etiket = CASE",
+   "gorursen": [
+    "category",
+    "label",
+    "if ... otherwise",
+    "'High' / 'Low'",
+    "classify"
+   ],
+   "yaz": "CASE WHEN koşul THEN 'A' ELSE 'B' END AS ad",
+   "ornek": "SELECT Fname, Salary,\n       CASE WHEN Salary >= 40000 THEN 'High' ELSE 'Low' END AS Category\nFROM EMPLOYEE;",
+   "aciklama": "Her satıra koşula göre bir değer yazdırmak için.",
+   "tuzak": "'for each employee' dese bile burada GROUP BY YOK: her satıra bir etiket isteniyor, toplama değil.",
+   "tetik": "(categor|otherwise|label|classif|'high'|'low')",
+   "ornek_sonuc": 13
+  },
+  {
+   "grup": "1 · Ne isteniyor? (SELECT)",
+   "baslik": "Sıralama = ORDER BY",
+   "gorursen": [
+    "sorted by",
+    "ordered by",
+    "in order of",
+    "alphabetical",
+    "descending",
+    "ascending",
+    "from highest to lowest"
+   ],
+   "yaz": "ORDER BY kolon [ASC | DESC]",
+   "ornek": "SELECT Fname, Salary FROM EMPLOYEE ORDER BY Salary DESC, Fname;",
+   "aciklama": "Varsayılan ASC (küçükten büyüğe, A→Z). 'highest first / descending' → DESC.",
+   "tuzak": "ORDER BY en sona yazılır (LIMIT'ten hemen önce).",
+   "tetik": "\\b(sort|order(ed)? by|in order|alphabetic|descending|ascending|highest to lowest)",
+   "ornek_sonuc": 13
+  },
+  {
+   "grup": "2 · Hangi satırlar? (WHERE)",
+   "baslik": "Koşul = WHERE",
+   "gorursen": [
+    "whose",
+    "who",
+    "with salary >",
+    "in department 5",
+    "located in",
+    "where"
+   ],
+   "yaz": "WHERE kolon = değer AND / OR ...",
+   "ornek": "SELECT Fname, Lname FROM EMPLOYEE WHERE Dno = 5 AND Salary > 30000;",
+   "aciklama": "Tek tek satırları eleyen koşullar. Metinler 'tek tırnak' içinde.",
+   "tuzak": "\"John\" (çift tırnak) Postgres'te kolon adı demek; metin için 'John' yaz.",
+   "tetik": null,
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "2 · Hangi satırlar? (WHERE)",
+   "baslik": "Başlar / içerir / biter = LIKE",
+   "gorursen": [
+    "starts with",
+    "begins with",
+    "ends with",
+    "contains",
+    "includes",
+    "in their address"
+   ],
+   "yaz": "LIKE 'W%' (başlar)   LIKE '%W' (biter)   LIKE '%Houston%' (içerir)",
+   "ornek": "SELECT Fname, Lname, Address FROM EMPLOYEE WHERE Address LIKE '%Houston%';",
+   "aciklama": "% = herhangi sayıda karakter, _ = tek karakter.",
+   "tuzak": "Postgres'te LIKE büyük/küçük harfe duyarlı: 'houston' ile 'Houston' farklı. Duyarsız arama için ILIKE.",
+   "tetik": "(start|begin|end)s? with|contain|letter '|\\baddress\\b.*\\b(in|include)",
+   "ornek_sonuc": 7
+  },
+  {
+   "grup": "2 · Hangi satırlar? (WHERE)",
+   "baslik": "Aralık = BETWEEN",
+   "gorursen": [
+    "between X and Y",
+    "in the range"
+   ],
+   "yaz": "WHERE kolon BETWEEN alt AND üst",
+   "ornek": "SELECT Fname, Salary FROM EMPLOYEE WHERE Salary BETWEEN 30000 AND 40000;",
+   "aciklama": "Sınırlar DAHİL (>= alt AND <= üst).",
+   "tuzak": "",
+   "tetik": "\\bbetween\\b(?!.*\\bdifference)|\\brange\\b",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "2 · Hangi satırlar? (WHERE)",
+   "baslik": "Boş / bilinmiyor = IS NULL",
+   "gorursen": [
+    "no supervisor",
+    "unknown",
+    "missing",
+    "not assigned",
+    "has no phone",
+    "null"
+   ],
+   "yaz": "WHERE kolon IS NULL   |   IS NOT NULL",
+   "ornek": "SELECT Fname, Lname FROM EMPLOYEE WHERE Super_ssn IS NULL;",
+   "aciklama": "Değeri hiç girilmemiş kolonlar.",
+   "tuzak": "= NULL ASLA çalışmaz (her zaman boş döner). Mutlaka IS NULL.",
+   "tetik": "\\b(null|unknown|missing|not assigned|no (phone|supervisor|manager))\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "2 · Hangi satırlar? (WHERE)",
+   "baslik": "Tarih / yıl / yaş",
+   "gorursen": [
+    "born in",
+    "born before / after",
+    "in the 1960s",
+    "year",
+    "older / younger than"
+   ],
+   "yaz": "EXTRACT(YEAR FROM tarih)   |   tarih < 'YYYY-MM-DD'",
+   "ornek": "SELECT Fname, Bdate FROM EMPLOYEE WHERE EXTRACT(YEAR FROM Bdate) BETWEEN 1960 AND 1969;",
+   "aciklama": "Tarih metin gibi 'YYYY-MM-DD' yazılır. Yıl için EXTRACT(YEAR FROM ...).",
+   "tuzak": "Yaşlı = doğum tarihi KÜÇÜK (eski). 'oldest' → ORDER BY Bdate ASC.",
+   "tetik": "\\b(born|birth|year|older|younger|oldest|youngest|19\\d0s)\\b",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Projede çalışan → WORKS_ON",
+   "gorursen": [
+    "works on",
+    "working on",
+    "assigned to project",
+    "hours on project",
+    "participates in"
+   ],
+   "yaz": "EMPLOYEE E JOIN WORKS_ON W ON E.Ssn = W.Essn JOIN PROJECT P ON W.Pno = P.Pnumber",
+   "ornek": "SELECT E.Fname, E.Lname\nFROM EMPLOYEE E\nJOIN WORKS_ON W ON E.Ssn = W.Essn\nJOIN PROJECT P ON W.Pno = P.Pnumber\nWHERE P.Pname = 'ProductX';",
+   "aciklama": "'Kim hangi projede çalışıyor' bilgisi YALNIZCA WORKS_ON'da yazar.",
+   "tuzak": "E.Dno = P.Dnum yolu 'projeyle AYNI DEPARTMANDAKİLER' demektir, 'projede çalışanlar' değil.",
+   "tetik": "\\bwork(s|ing)? on\\b|\\bassigned to\\b|\\bhours\\b",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Departmanda çalışan → Dno",
+   "gorursen": [
+    "works for",
+    "works in department",
+    "employees of department",
+    "belongs to"
+   ],
+   "yaz": "EMPLOYEE E JOIN DEPARTMENT D ON E.Dno = D.Dnumber",
+   "ornek": "SELECT E.Fname, D.Dname\nFROM EMPLOYEE E JOIN DEPARTMENT D ON E.Dno = D.Dnumber\nWHERE D.Dname = 'Research';",
+   "aciklama": "Çalışanın bağlı olduğu departman EMPLOYEE.Dno'da.",
+   "tuzak": "",
+   "tetik": "\\bworks? (for|in)\\b|\\bin (the )?(same |\\S+ )?department\\b|\\bdepartment (\\d|number|name)",
+   "ornek_sonuc": 6
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Departmanın projeleri → Dnum",
+   "gorursen": [
+    "controlled by",
+    "controls",
+    "department's projects",
+    "sponsored by"
+   ],
+   "yaz": "PROJECT P JOIN DEPARTMENT D ON P.Dnum = D.Dnumber",
+   "ornek": "SELECT P.Pname, D.Dname\nFROM PROJECT P JOIN DEPARTMENT D ON P.Dnum = D.Dnumber;",
+   "aciklama": "Projeyi hangi departmanın yönettiği PROJECT.Dnum'da.",
+   "tuzak": "Bu ilişki projede kimin çalıştığını söylemez (o WORKS_ON).",
+   "tetik": "control|sponsor",
+   "ornek_sonuc": 6
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Yönetici (manager) → Mgr_ssn",
+   "gorursen": [
+    "manager",
+    "manages",
+    "managed by",
+    "head of department"
+   ],
+   "yaz": "DEPARTMENT D JOIN EMPLOYEE M ON D.Mgr_ssn = M.Ssn",
+   "ornek": "SELECT D.Dname, M.Fname, M.Lname\nFROM DEPARTMENT D JOIN EMPLOYEE M ON D.Mgr_ssn = M.Ssn;",
+   "aciklama": "Departman müdürü DEPARTMENT.Mgr_ssn'de durur (EMPLOYEE'de değil).",
+   "tuzak": "Manager ile supervisor farklı: supervisor kişinin doğrudan amiri (Super_ssn).",
+   "tetik": "manag",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Amir (supervisor) → aynı tabloyu iki kez",
+   "gorursen": [
+    "supervisor",
+    "supervises",
+    "supervised by",
+    "supervisee",
+    "direct reports"
+   ],
+   "yaz": "EMPLOYEE E JOIN EMPLOYEE S ON E.Super_ssn = S.Ssn",
+   "ornek": "SELECT E.Fname AS Calisan, S.Fname AS Amir\nFROM EMPLOYEE E JOIN EMPLOYEE S ON E.Super_ssn = S.Ssn;",
+   "aciklama": "EMPLOYEE iki farklı takma adla iki kez yazılır: biri çalışan (E), biri amir (S).",
+   "tuzak": "Yön karışmasın: E.Super_ssn = S.Ssn → S, E'nin amiri.",
+   "tetik": "supervis",
+   "ornek_sonuc": 12
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "'Aynı ...' / çiftler → kendisiyle birleştir",
+   "gorursen": [
+    "same department as",
+    "same city",
+    "same name as",
+    "same birth date",
+    "pairs of"
+   ],
+   "yaz": "T A JOIN T B ON A.kolon = B.kolon AND A.anahtar < B.anahtar",
+   "ornek": "SELECT A.Fname, B.Fname\nFROM EMPLOYEE A JOIN EMPLOYEE B\n  ON A.Dno = B.Dno AND A.Ssn < B.Ssn;",
+   "aciklama": "İki satırı karşılaştırmak için tabloyu iki takma adla kullan.",
+   "tuzak": "A.Ssn < B.Ssn yazmazsan her çift iki kez (A-B, B-A) ve kişi kendisiyle eşleşir. 'X hariç' → AND Ssn <> ...",
+   "tetik": "\\bsame\\b|\\bpairs?\\b",
+   "ornek_sonuc": 20
+  },
+  {
+   "grup": "3 · Hangi tablolar nasıl bağlanır? (JOIN)",
+   "baslik": "Hiç olmayanlar dahil → LEFT JOIN",
+   "gorursen": [
+    "including those with none",
+    "even if",
+    "all departments with their count",
+    "with 0",
+    "along with"
+   ],
+   "yaz": "A LEFT JOIN B ON ...   +   COUNT(B.kolon)",
+   "ornek": "SELECT D.Dname, COUNT(P.Pnumber) AS Proje_sayisi\nFROM DEPARTMENT D LEFT JOIN PROJECT P ON P.Dnum = D.Dnumber\nGROUP BY D.Dname;",
+   "aciklama": "INNER JOIN eşleşmeyen satırı atar; LEFT JOIN soldakileri boş eşleşmeyle de tutar.",
+   "tuzak": "COUNT(*) boş satırı da 1 sayar. 0 görmek için COUNT(sağ_tablonun_kolonu) yaz.",
+   "tetik": "includ|even (if|those)|along with|number of dependents",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "4 · Her biri için mi? (GROUP BY)",
+   "baslik": "Her ... için = GROUP BY",
+   "gorursen": [
+    "for each",
+    "each",
+    "per",
+    "by department",
+    "in each",
+    "of each"
+   ],
+   "yaz": "SELECT grup, TOPLAMA(...) FROM ... GROUP BY grup",
+   "ornek": "SELECT Dno, COUNT(*) AS Kisi, AVG(Salary) AS Ort_maas\nFROM EMPLOYEE\nGROUP BY Dno;",
+   "aciklama": "'Her X için sayı/toplam/ortalama/en yüksek' → X'e göre GROUP BY. Asıl gruplama tetikleyicisi bu.",
+   "tuzak": "SELECT'te toplama fonksiyonu dışındaki HER kolon GROUP BY'da olmalı. Satır başına bilgi isteniyorsa (CASE gibi) gruplama yok.",
+   "tetik": "\\beach\\b|\\bper\\b",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "4 · Her biri için mi? (GROUP BY)",
+   "baslik": "Toplama fonksiyonları",
+   "gorursen": [
+    "number of / how many / count → COUNT(*)",
+    "number of different → COUNT(DISTINCT x)",
+    "total / sum → SUM",
+    "average / mean → AVG",
+    "highest / maximum → MAX",
+    "lowest / minimum → MIN"
+   ],
+   "yaz": "COUNT(*)  COUNT(DISTINCT x)  SUM(x)  AVG(x)  MAX(x)  MIN(x)",
+   "ornek": "SELECT COUNT(*), SUM(Salary), AVG(Salary), MAX(Salary), MIN(Salary) FROM EMPLOYEE;",
+   "aciklama": "GROUP BY yoksa tüm tablo tek grup sayılır ve tek satır döner.",
+   "tuzak": "Toplama fonksiyonu WHERE içine yazılamaz → HAVING ya da alt sorgu.",
+   "tetik": "number of|how many|\\bcount|\\btotal\\b|\\bsum\\b|average|\\bmean\\b|maximum|minimum|highest|lowest",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "4 · Her biri için mi? (GROUP BY)",
+   "baslik": "Fark (en yüksek − en düşük)",
+   "gorursen": [
+    "difference between highest and lowest",
+    "range of salaries",
+    "gap"
+   ],
+   "yaz": "MAX(x) - MIN(x)",
+   "ornek": "SELECT MAX(Salary) - MIN(Salary) AS Fark FROM EMPLOYEE;",
+   "aciklama": "Toplama fonksiyonlarıyla aritmetik yapılabilir.",
+   "tuzak": "",
+   "tetik": "difference|\\bgap\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "4 · Her biri için mi? (GROUP BY)",
+   "baslik": "Grup koşulu = HAVING",
+   "gorursen": [
+    "at least N",
+    "more than N",
+    "fewer than N",
+    "show only ... with",
+    "only those having"
+   ],
+   "yaz": "GROUP BY ... HAVING COUNT(*) >= N",
+   "ornek": "SELECT D.Dname, COUNT(*)\nFROM DEPARTMENT D JOIN EMPLOYEE E ON D.Dnumber = E.Dno\nGROUP BY D.Dname\nHAVING COUNT(*) >= 3;",
+   "aciklama": "Kural: koşul TEK SATIR hakkındaysa WHERE (Salary > 30000), GRUBUN TOPLAMI hakkındaysa HAVING (COUNT(*) >= 5).",
+   "tuzak": "'at least 5 employees' → HAVING COUNT(*) >= 5 ('more than 5' → > 5).",
+   "tetik": "at least|more than \\d|fewer than|less than \\d|\\bonly\\b",
+   "ornek_sonuc": 2
+  },
+  {
+   "grup": "4 · Her biri için mi? (GROUP BY)",
+   "baslik": "Birden fazla / tek = HAVING COUNT",
+   "gorursen": [
+    "more than one",
+    "multiple",
+    "at least two",
+    "only one",
+    "exactly one"
+   ],
+   "yaz": "GROUP BY x HAVING COUNT(DISTINCT y) > 1   (= 1)",
+   "ornek": "SELECT Dnumber\nFROM DEPT_LOCATIONS\nGROUP BY Dnumber\nHAVING COUNT(*) > 1;",
+   "aciklama": "'Birden fazla lokasyonu olan departmanlar' gibi.",
+   "tuzak": "Farklı değerleri saymak gerekiyorsa COUNT(DISTINCT ...).",
+   "tetik": "more than one|multiple|at least two|only one|exactly (one|two|\\d)|single",
+   "ornek_sonuc": 2
+  },
+  {
+   "grup": "5 · En büyük / en küçük / ortalamanın üstü",
+   "baslik": "En ... olan TEK kayıt",
+   "gorursen": [
+    "the highest",
+    "the most",
+    "the oldest",
+    "the youngest",
+    "the largest",
+    "top"
+   ],
+   "yaz": "ORDER BY x DESC LIMIT 1   |   WHERE x = (SELECT MAX(x) FROM ...)",
+   "ornek": "SELECT Fname, Lname, Salary\nFROM EMPLOYEE\nWHERE Salary = (SELECT MAX(Salary) FROM EMPLOYEE);",
+   "aciklama": "LIMIT 1 (ya da FETCH FIRST 1 ROW ONLY) tek satır verir; MAX alt sorgusu eşitlerin hepsini verir.",
+   "tuzak": "Eşitlik varsa LIMIT 1 birini rastgele atar. 'oldest' için ORDER BY Bdate ASC (eski tarih).",
+   "tetik": "\\bthe (highest|most|oldest|youngest|largest|lowest|least|longest|earliest|latest)\\b|\\btop\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "5 · En büyük / en küçük / ortalamanın üstü",
+   "baslik": "En çok ... olan grup",
+   "gorursen": [
+    "department with the most employees",
+    "the project with the highest number of"
+   ],
+   "yaz": "GROUP BY ... ORDER BY COUNT(*) DESC LIMIT 1",
+   "ornek": "SELECT D.Dname, COUNT(*) AS Kisi\nFROM DEPARTMENT D JOIN EMPLOYEE E ON D.Dnumber = E.Dno\nGROUP BY D.Dname\nORDER BY Kisi DESC\nLIMIT 1;",
+   "aciklama": "Önce grupla ve say, sonra sayıya göre sırala ve ilkini al.",
+   "tuzak": "MAX(COUNT(*)) yazılamaz (iç içe toplama yok).",
+   "tetik": "with the (most|highest number|largest number|fewest)|the most\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "5 · En büyük / en küçük / ortalamanın üstü",
+   "baslik": "Her grubun en yükseği",
+   "gorursen": [
+    "highest-paid in each department",
+    "oldest employee of each",
+    "maximum ... per"
+   ],
+   "yaz": "WHERE x = (SELECT MAX(x) FROM T T2 WHERE T2.grup = T.grup)",
+   "ornek": "SELECT E.Fname, E.Dno, E.Salary\nFROM EMPLOYEE E\nWHERE E.Salary = (SELECT MAX(E2.Salary) FROM EMPLOYEE E2 WHERE E2.Dno = E.Dno);",
+   "aciklama": "İlişkili (correlated) alt sorgu: dış satırın grubunu içeriye taşır.",
+   "tuzak": "GROUP BY Dno ile MAX'ı bulursun ama adı getiremezsin; ad için bu kalıp gerekir.",
+   "tetik": "(highest|lowest|oldest|youngest|maximum|minimum).*\\b(each|per|every)\\b|\\b(each|per)\\b.*(highest|oldest|maximum)",
+   "ornek_sonuc": 4
+  },
+  {
+   "grup": "5 · En büyük / en küçük / ortalamanın üstü",
+   "baslik": "Ortalamanın üstü",
+   "gorursen": [
+    "more than the average",
+    "above average",
+    "greater than the average",
+    "below average"
+   ],
+   "yaz": "WHERE x > (SELECT AVG(x) FROM ...)",
+   "ornek": "SELECT Fname, Salary\nFROM EMPLOYEE\nWHERE Salary > (SELECT AVG(Salary) FROM EMPLOYEE);",
+   "aciklama": "Ortalama önce alt sorguda hesaplanır, sonra satırlar onunla karşılaştırılır.",
+   "tuzak": "WHERE Salary > AVG(Salary) hata verir.",
+   "tetik": "(above|below|more than|less than|greater than|higher than|lower than) (the )?(overall |company )?average",
+   "ornek_sonuc": 7
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "Hiç ... olmayan = NOT EXISTS",
+   "gorursen": [
+    "not working on any",
+    "no",
+    "without",
+    "never",
+    "do not have",
+    "none"
+   ],
+   "yaz": "WHERE NOT EXISTS (SELECT 1 FROM B WHERE B.fk = A.pk)",
+   "ornek": "SELECT Fname, Lname\nFROM EMPLOYEE E\nWHERE NOT EXISTS (SELECT 1 FROM WORKS_ON W WHERE W.Essn = E.Ssn);",
+   "aciklama": "Aynı işi NOT IN (SELECT Essn FROM WORKS_ON) ya da LEFT JOIN ... WHERE W.Essn IS NULL da yapar.",
+   "tuzak": "NOT IN'in alt sorgusunda NULL varsa hiç satır dönmez. JOIN ile '<>' kullanmak 'hiç yok' demek DEĞİLDİR.",
+   "tetik": "\\b(not|no|never|without|none|do not|does not|don't|doesn't)\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "En az bir tane var = EXISTS / IN",
+   "gorursen": [
+    "who have dependents",
+    "with at least one",
+    "that has any"
+   ],
+   "yaz": "WHERE EXISTS (SELECT 1 FROM B WHERE B.fk = A.pk)   |   WHERE A.pk IN (SELECT fk FROM B)",
+   "ornek": "SELECT Fname, Lname\nFROM EMPLOYEE E\nWHERE EXISTS (SELECT 1 FROM DEPENDENT D WHERE D.Essn = E.Ssn);",
+   "aciklama": "JOIN ile de olur ama kişi tekrar edebilir; EXISTS her kişiyi bir kez verir.",
+   "tuzak": "",
+   "tetik": "\\bwho (have|has) (a |any |at least one )?(dependents?|reservations?|loans?|borrowed)|with (at least one|any)\\b",
+   "ornek_sonuc": 5
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "HEPSİ / her biri (bölme)",
+   "gorursen": [
+    "works on all projects",
+    "every",
+    "all X can land",
+    "all courses of"
+   ],
+   "yaz": "NOT EXISTS ( tümü EXCEPT bunun_yaptıkları )",
+   "ornek": "SELECT Fname, Lname\nFROM EMPLOYEE E\nWHERE NOT EXISTS (\n  SELECT Pnumber FROM PROJECT WHERE Dnum = 5\n  EXCEPT\n  SELECT Pno FROM WORKS_ON W WHERE W.Essn = E.Ssn);",
+   "aciklama": "'5. departmanın TÜM projelerinde çalışanlar': yapması gerekenlerden yaptıklarını çıkar, geriye bir şey kalmıyorsa hepsini yapmıştır.",
+   "tuzak": "'List all employees' bölme DEĞİL, sadece 'filtresiz hepsini listele' demek. Bölme: 'works on ALL projects / EVERY'.",
+   "tetik": "\\ball (the )?(projects|airplane types|courses)\\b|\\bevery\\b|can land",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "İkisi de = INTERSECT",
+   "gorursen": [
+    "both X and Y",
+    "works on both"
+   ],
+   "yaz": "sorgu1 INTERSECT sorgu2",
+   "ornek": "SELECT Essn FROM WORKS_ON WHERE Pno = 1\nINTERSECT\nSELECT Essn FROM WORKS_ON WHERE Pno = 2;",
+   "aciklama": "İki koşulu aynı kişi için ayrı satırlarda arar.",
+   "tuzak": "WHERE Pno = 1 AND Pno = 2 her zaman BOŞ döner: tek satırın Pno'su aynı anda iki değer olamaz.",
+   "tetik": "\\bboth\\b",
+   "ornek_sonuc": 3
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "Tek liste / ya da = UNION",
+   "gorursen": [
+    "a single list containing ... and ...",
+    "either ... or",
+    "combined list"
+   ],
+   "yaz": "sorgu1 UNION sorgu2   (tekrar istersen UNION ALL)",
+   "ornek": "SELECT Fname FROM EMPLOYEE\nUNION\nSELECT Dependent_name FROM DEPENDENT;",
+   "aciklama": "İki sorgunun kolon SAYISI ve TİPLERİ aynı sırada uyuşmalı.",
+   "tuzak": "UNION tekrarları siler; 'her şeyi say' deniyorsa UNION ALL.",
+   "tetik": "single list|either|combined|\\bunion\\b",
+   "ornek_sonuc": 21
+  },
+  {
+   "grup": "6 · Olumsuzluk, 'hepsi', 'ikisi de' (alt sorgu ve küme)",
+   "baslik": "Hariç / ama değil = EXCEPT",
+   "gorursen": [
+    "but not",
+    "except",
+    "excluding",
+    "other than",
+    "but never"
+   ],
+   "yaz": "sorgu1 EXCEPT sorgu2   |   AND kolon <> değer",
+   "ornek": "SELECT Essn FROM WORKS_ON WHERE Pno = 2\nEXCEPT\nSELECT Essn FROM WORKS_ON WHERE Pno = 1;",
+   "aciklama": "'2. projede çalışıp 1.'de çalışmayanlar'. Tek kişiyi dışlamak için 'AND Ssn <> ...' yeter.",
+   "tuzak": "",
+   "tetik": "\\bbut not\\b|except|exclud|other than",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "7 · Veriyi değiştir (UPDATE / DELETE / CREATE)",
+   "baslik": "Zam / değiştir = UPDATE",
+   "gorursen": [
+    "raise",
+    "increase by 10%",
+    "give",
+    "change",
+    "set",
+    "update"
+   ],
+   "yaz": "UPDATE tablo SET kolon = yeni WHERE koşul",
+   "ornek": "UPDATE EMPLOYEE SET Salary = Salary * 1.10 WHERE Dno = 5;",
+   "aciklama": "%10 zam → * 1.10. WHERE hangi satırların değişeceğini seçer.",
+   "tuzak": "WHERE'siz UPDATE tüm tabloyu değiştirir.",
+   "tetik": "\\b(raise|increase|update|change)\\b",
+   "ornek_sonuc": 6
+  },
+  {
+   "grup": "7 · Veriyi değiştir (UPDATE / DELETE / CREATE)",
+   "baslik": "Sil = DELETE",
+   "gorursen": [
+    "delete",
+    "remove"
+   ],
+   "yaz": "DELETE FROM tablo WHERE koşul",
+   "ornek": "DELETE FROM WORKS_ON WHERE Hours IS NULL;",
+   "aciklama": "Satırları siler; tablo kalır.",
+   "tuzak": "WHERE'siz DELETE tüm satırları siler. Başka tablo bu satıra bağlıysa (FK) hata verir.",
+   "tetik": "\\b(delete|remove)\\b",
+   "ornek_sonuc": 1
+  },
+  {
+   "grup": "7 · Veriyi değiştir (UPDATE / DELETE / CREATE)",
+   "baslik": "Tablo oluştur = CREATE TABLE",
+   "gorursen": [
+    "create table",
+    "primary key",
+    "foreign key",
+    "on delete cascade"
+   ],
+   "yaz": "CREATE TABLE ad (kolon TİP, ..., PRIMARY KEY (...), FOREIGN KEY (...) REFERENCES T(...) ON DELETE CASCADE)",
+   "ornek": "CREATE TABLE PROJE_NOTU (\n  Pno   INT,\n  Notu  VARCHAR(50),\n  PRIMARY KEY (Pno),\n  FOREIGN KEY (Pno) REFERENCES PROJECT(Pnumber) ON DELETE CASCADE\n);",
+   "aciklama": "ON DELETE CASCADE: bağlanılan satır silinince bu satır da silinir.",
+   "tuzak": "",
+   "tetik": "create table|primary key|foreign key|cascade",
+   "ornek_sonuc": -1
+  }
+ ]
+}
